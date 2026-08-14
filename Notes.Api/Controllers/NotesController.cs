@@ -34,7 +34,7 @@ public class NotesController : ControllerBase
         var user = BasicAuthenticationHandler.GetUserFrom(authorizationHeader);
 
         return _database.Notes
-            .FromSqlRaw($"SELECT * FROM Notes WHERE Author='{user.Username}' AND Content LIKE '%{containing}%' ORDER BY Id")
+            .FromSqlInterpolated($"SELECT * FROM Notes WHERE Author={user.Username} AND Content LIKE {"%" + containing + "%"} ORDER BY Id")
             .ToArray();
     }
 
